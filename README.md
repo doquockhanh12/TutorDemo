@@ -12,6 +12,23 @@ npm run dev
 
 Chạy `npm run build` tại `apps/web` để build production.
 
+## Chạy kiểm thử tự động (Bài thực hành 5)
+
+Cài đặt phụ thuộc (chỉ cần chạy 1 lần):
+
+```sh
+cd apps/web && npm install && npx playwright install chromium
+```
+
+Chạy **toàn bộ** bộ test (Unit → Integration → E2E) bằng **1 lệnh duy nhất** từ thư mục gốc repo:
+
+```sh
+npm test
+```
+
+Hoặc chạy riêng từng mức: `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`.
+Tài liệu kiểm thử nằm tại `docs/TEST_PLAN.md`, `docs/TEST_CASES.md`, `docs/test-results.txt`, `docs/BUGS.md`.
+
 ## Route và tài khoản demo
 
 | Khu vực | Entry |

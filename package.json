@@ -1,0 +1,11 @@
+{
+  "name": "tutornearme-lab5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/run-lab5-tests.mjs",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js",
+    "test:e2e": "node apps/web/node_modules/@playwright/test/cli.js test -c playwright.lab5.config.mjs"
+  }
+}

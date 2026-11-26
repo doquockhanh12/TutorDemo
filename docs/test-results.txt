@@ -1,0 +1,81 @@
+﻿
+> test
+> node scripts/run-lab5-tests.mjs
+
+============================================================
+ TutorNearMe — Lab 5 Full Automated Test Suite
+============================================================
+
+
+--- 1. UNIT TESTS (tests/unit/) ---
+✔ TC-01 [Unit | Phân vùng tương đương] safeRedirect chấp nhận đường dẫn nội bộ và defaultDestination trả đúng trang theo vai trò (2.6222ms)
+✔ TC-02 [Unit | Đoán lỗi] safeRedirect từ chối URL ngoài miền, protocol độc hại và vòng lặp auth (0.4247ms)
+✖ TC-03 [Unit | Giá trị biên] normalizePhone chuẩn hóa +84/84 về đầu 0 và trả về chuỗi rỗng khi đầu vào rỗng hoặc không có chữ số (3.1763ms)
+✔ TC-06 [Unit | Giá trị biên] filterTutorClasses lọc chính xác tại biên học phí minFee/maxFee và xử lý minFee > maxFee (8.2675ms)
+✔ TC-07 [Unit | Đoán lỗi] filterTutorClasses loại bỏ yêu cầu không ở trạng thái pending, học phí không hợp lệ hoặc không khớp lịch rảnh (1.2216ms)
+✔ TC-04 [Unit | Giá trị biên] isValidAvailability kiểm tra chính xác biên giờ 06:00 (360) - 22:00 (1320) - 24:00 (1440) (3.9659ms)
+✔ TC-05 [Unit | Phân vùng tương đương] isValidAvailability chặn khung giờ trùng buổi dạy nhưng cho phép khung giờ liền kề hoặc trùng buổi đã hủy (0.7336ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 282.4734
+
+✖ failing tests:
+
+test at tests\unit\authUtils.unit.test.js:32:1
+✖ TC-03 [Unit | Giá trị biên] normalizePhone chuẩn hóa +84/84 về đầu 0 và trả về chuỗi rỗng khi đầu vào rỗng hoặc không có chữ số (3.1763ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '0' !== ''
+  
+      at TestContext.<anonymous> (file:///D:/IE104.R11_InternetWeb_ThayPhuc/Thuc_Hanh/26_11_2026_Buoi_5/TutorDemo/tests/unit/authUtils.unit.test.js:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+[STAGE RESULT] 1. UNIT TESTS (tests/unit/): FAILED (exit code 1)
+
+--- 2. INTEGRATION TESTS (tests/integration/) ---
+✔ TC-11 [Integration | Chuyển trạng thái] Admin khóa và mở khóa tài khoản đồng bộ cả users và profiles qua lớp lưu trữ cô lập (48.1321ms)
+✔ TC-12 [Integration | Phân vùng tương đương] Admin từ chối rồi duyệt hồ sơ gia sư cập nhật trạng thái kiểm duyệt mà không mất dữ liệu khác (6.5463ms)
+✔ TC-08 [Integration | Chuyển trạng thái] Tạo yêu cầu học -> lưu trữ cô lập -> Gia sư chấp nhận -> sinh buổi học và trừ lịch rảnh (45.6914ms)
+✔ TC-09 [Integration | Giá trị biên] addLearnerRequest từ chối buổi học đã qua 1 phút so với thời điểm hiện tại và giữ nguyên store (3.615ms)
+✔ TC-10 [Integration | Bảng quyết định] Chặn nhận yêu cầu trùng lịch dạy và chặn người học khác hủy hoặc tự hoàn tất yêu cầu (2.7727ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.5303
+[STAGE RESULT] 2. INTEGRATION TESTS (tests/integration/): PASSED
+
+--- 3. E2E TESTS (tests/e2e/) ---
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\e2e\lab5-critical-flows.spec.js:8:1 › TC-13 [E2E | Phân vùng tương đương] Truy cập trang cần đăng nhập -> đăng nhập hợp lệ -> tự động quay lại đúng hồ sơ gia sư (3.2s)
+  ok 2 tests\e2e\lab5-critical-flows.spec.js:20:1 › TC-14 [E2E | Đoán lỗi] Đăng nhập sai mật khẩu hiển thị lỗi và chặn redirect sang miền ngoài độc hại (2.7s)
+  ok 3 tests\e2e\lab5-critical-flows.spec.js:35:1 › TC-15 [E2E | Phân vùng tương đương] Người học tìm kiếm, lọc gia sư theo từ khóa/học phí và đặt lại bộ lọc trên trình duyệt thật (3.7s)
+
+  3 passed (14.1s)
+[STAGE RESULT] 3. E2E TESTS (tests/e2e/): PASSED
+
+============================================================
+ SUMMARY: Completed all 3 levels with failure(s) — see docs/BUGS.md for verified defect(s).
+============================================================
+
